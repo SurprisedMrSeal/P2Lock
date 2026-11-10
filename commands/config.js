@@ -1,4 +1,4 @@
-module.exports = { ver: '2.14.2' };
+module.exports = { ver: '2.14.4' };
 
 const { EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder, MessageFlags, AllowedMentionsTypes } = require('discord.js');
 const { getDelay, getTimer, updatePrefixForServer, updateDelay, updateTimer, getPrefixForServer, getlulRoleId, updatelulRoleId } = require('../mongoUtils');
@@ -38,11 +38,12 @@ module.exports = {
                 return msg.channel.send({ content: "⚠️ I need the `Embed Links` permission to send this embed!" });
             const embed = new EmbedBuilder()
                 .setTitle('Configurable settings:')
-                .setDescription(`
-                    **Prefix:** \`${prefix}\` or <@!${client.user.id}>\n\n
-                    **LockDelay:** \`${delay}\`s\n\n
-                    **UnlockTimer:** \`${timer}\`min\n\n
-                    **Lock/UnlockRole:** ${roleId && roleId !== '0' ? `<@&${roleId}>` : "none"}`)
+                .setDescription(
+                    `**Prefix:** \`${prefix}\` or <@!${client.user.id}>\n\n` +
+                    `**LockDelay:** \`${delay}\`s\n\n` +
+                    `**UnlockTimer:** \`${timer}\`min\n\n` +
+                    `**Lock/UnlockRole:** ${roleId && roleId !== '0' ? `<@&${roleId}>` : "none"}`
+                )
                 .setColor(embedColor)
                 .setFooter({ text: `Usage: "${prefix}config <prefix|delay|timer|role> <value>"` });
 
