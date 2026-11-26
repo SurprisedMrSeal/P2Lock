@@ -1,4 +1,5 @@
-//v2.6.2
+module.exports = { ver: '2.14.5' };
+
 const { EmbedBuilder, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder, MessageFlags } = require('discord.js');
 const { getActiveLocks } = require('../mongoUtils');
 const { P2, embedColor } = require('../utils');
@@ -23,7 +24,7 @@ module.exports = {
                 return msg.channel.send({ content: "⚠️ I need the `Embed Links` permission to send this embed!" });
             const guildChannels = await msg.guild.channels.fetch();
             const lockedChannels = [...guildChannels.filter(channel => {
-                if (!channel.permissionOverwrites || !channel.permissionOverwrites.cache) return false;
+                if (!channel || !channel.permissionOverwrites || !channel.permissionOverwrites.cache) return false;
                 const permissions = channel.permissionOverwrites.cache.get(P2);
                 return permissions && permissions.deny.has(PermissionFlagsBits.ViewChannel);
             }).values()];
@@ -114,7 +115,7 @@ module.exports = {
                 return interaction.editReply({ content: "⚠️ I need the `Embed Links` permission to send this embed! 🤐", flags: MessageFlags.Ephemeral });
             const guildChannels = await interaction.guild.channels.fetch();
             const lockedChannels = [...guildChannels.filter(channel => {
-                if (!channel.permissionOverwrites || !channel.permissionOverwrites.cache) return false;
+                if (!channel || !channel.permissionOverwrites || !channel.permissionOverwrites.cache) return false;
                 const permissions = channel.permissionOverwrites.cache.get(P2);
                 return permissions && permissions.deny.has(PermissionFlagsBits.ViewChannel);
             }).values()];
