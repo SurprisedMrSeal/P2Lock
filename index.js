@@ -1,4 +1,4 @@
-module.exports = { ver: '2.13.0' };
+module.exports = { ver: '2.14.7' };
 
 const { Client, GatewayIntentBits, Partials, Sweepers, Collection, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, ActivityType, MessageFlags } = require('discord.js');
 const { connectToMongo, getPrefixForServer, loadToggleableFeatures, getActiveLocks, removeActiveLock, getTimer } = require('./mongoUtils');
@@ -129,7 +129,7 @@ client.on('clientReady', async () => {
                     if (targetMember) {
                         const overwrite = channel.permissionOverwrites.cache.get(P2);
                         if (overwrite && (overwrite.deny.has(PermissionFlagsBits.ViewChannel) || overwrite.deny.has(PermissionFlagsBits.SendMessages))) {
-                            await channel.permissionOverwrites.delete(P2);
+                            await channel.permissionOverwrites.edit(P2, { ViewChannel: true, SendMessages: true });
                             await channel.send(`⌛ This channel has been automatically unlocked after ${timerMinutes} minutes.`);
                         }
                     }
